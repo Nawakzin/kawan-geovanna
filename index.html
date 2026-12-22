@@ -1,0 +1,695 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24113f">
+  <title>Kawan & Geovanna — nossa história</title>
+  <meta name="description" content="Um cantinho especial para guardar a nossa história.">
+
+  <style>
+    :root {
+      --bg: #10091d;
+      --panel: #1d1230;
+      --panel2: #291943;
+      --lilac: #d8baff;
+      --pink: #f4c9ed;
+      --muted: #b9a9ca;
+      --white: #fff9ff;
+      --line: #ffffff18;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(ellipse at 50% -15%, #58367d 0%, #24143b 35%, var(--bg) 72%);
+      min-height: 100vh;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .wrap {
+      width: min(1060px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+      color: var(--muted);
+      font: 13px system-ui, sans-serif;
+      letter-spacing: .08em;
+    }
+
+    .brand {
+      color: var(--pink);
+      font-family: Georgia, serif;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .nav a {
+      color: inherit;
+      text-decoration: none;
+      margin-left: 18px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 82px 0 62px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      font: 11px system-ui, sans-serif;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--lilac);
+    }
+
+    h1 {
+      font-size: clamp(48px, 9vw, 94px);
+      font-weight: 400;
+      line-height: .98;
+      margin: 20px 0 18px;
+      letter-spacing: -.055em;
+    }
+
+    .amp {
+      color: var(--pink);
+      font-style: italic;
+    }
+
+    .subtitle {
+      color: #d5c6e2;
+      font-size: 18px;
+      font-style: italic;
+      margin: 0 auto 30px;
+    }
+
+    .heart {
+      color: #f3b8e7;
+      font-size: 25px;
+      display: inline-block;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      50% {
+        transform: scale(1.2);
+      }
+    }
+
+    .since {
+      color: var(--muted);
+      font: 12px system-ui, sans-serif;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin: 28px 0 15px;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .timebox {
+      padding: 19px 8px;
+      background: #ffffff0b;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      backdrop-filter: blur(8px);
+    }
+
+    .timebox strong {
+      display: block;
+      font: clamp(25px, 5vw, 39px) system-ui, sans-serif;
+      font-weight: 300;
+      color: #fff;
+    }
+
+    .timebox span {
+      font: 10px system-ui, sans-serif;
+      letter-spacing: .16em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .date-note {
+      color: #a994bd;
+      font: 12px system-ui, sans-serif;
+      margin-top: 18px;
+    }
+
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .kicker {
+      color: var(--lilac);
+      font: 10px system-ui, sans-serif;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .section h2 {
+      font-size: clamp(30px, 5vw, 45px);
+      font-weight: 400;
+      margin: 10px 0;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      font-style: italic;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #2a1a40, #1a102b);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 25px;
+      box-shadow: 0 18px 50px #0002;
+    }
+
+    .letter {
+      max-width: 760px;
+      margin: auto;
+      text-align: center;
+      padding: 38px 35px;
+    }
+
+    .letter .seal {
+      font-size: 27px;
+      color: var(--pink);
+    }
+
+    .letter p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #e8ddef;
+    }
+
+    .signature {
+      color: var(--pink);
+      font-style: italic;
+      font-size: 23px;
+      margin-top: 22px;
+    }
+
+    /* GALERIA */
+
+
+/* GALERIA - ÁLBUM FOTOGRÁFICO */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.photo {
+  position: relative;
+  min-width: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 0;
+  background: #291943;
+  border: 1px solid #ffffff20;
+  box-shadow: 0 10px 30px #0003;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.photo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px #0005;
+}
+
+/* Primeira foto: destaque horizontal */
+.photo:first-child {
+  grid-column: 1 / -1;
+}
+
+.photo:first-child img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+
+/* Fotos verticais */
+.photo:nth-child(2) img,
+.photo:nth-child(3) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #1d1230;
+}
+
+/* Legendas */
+.photo .caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30px 16px 15px;
+  background: linear-gradient(transparent, #10091df0);
+  color: #fff9ff;
+  font: 13px system-ui, sans-serif;
+  text-align: left;
+}
+
+/* Celular */
+@media(max-width:650px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .photo:first-child img {
+    height: 240px;
+  }
+
+  .photo:nth-child(2) img,
+  .photo:nth-child(3) img {
+    aspect-ratio: 9 / 16;
+  }
+
+  .photo .caption {
+    padding: 24px 10px 11px;
+    font-size: 11px;
+  }
+}
+
+    /* LINHA DO TEMPO */
+
+    .timeline {
+      max-width: 720px;
+      margin: auto;
+      position: relative;
+    }
+
+    .timeline:before {
+      content: "";
+      position: absolute;
+      left: 17px;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: #9c78bd66;
+    }
+
+    .event {
+      position: relative;
+      padding: 0 0 27px 54px;
+    }
+
+    .dot {
+      position: absolute;
+      left: 10px;
+      top: 4px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 0 5px #d8baff20;
+    }
+
+    .event time {
+      font: 11px system-ui, sans-serif;
+      letter-spacing: .15em;
+      color: var(--lilac);
+      text-transform: uppercase;
+    }
+
+    .event h3 {
+      font-size: 21px;
+      font-weight: 400;
+      margin: 7px 0;
+    }
+
+    .event p {
+      color: var(--muted);
+      font: 14px/1.6 system-ui, sans-serif;
+      margin: 0;
+    }
+
+    /* SURPRESA */
+
+    .surprise {
+      text-align: center;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    .surprise button,
+    .music button {
+      border: 1px solid #d8baff88;
+      background: #ffffff0c;
+      color: var(--white);
+      border-radius: 999px;
+      padding: 13px 22px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .surprise button:hover,
+    .music button:hover {
+      background: #d8baff20;
+      transform: translateY(-2px);
+    }
+
+    #secret {
+      display: none;
+      color: var(--pink);
+      font-size: 23px;
+      font-style: italic;
+      line-height: 1.6;
+      margin: 25px 0 0;
+    }
+
+    /* MÚSICA */
+
+    .music {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font: 12px system-ui, sans-serif;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 45px 0 55px;
+      color: #9f8caf;
+      font: 12px system-ui, sans-serif;
+    }
+
+    .footer .big {
+      font: 26px Georgia, serif;
+      color: var(--pink);
+      margin-bottom: 10px;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: #d8baff66;
+      pointer-events: none;
+    }
+
+    .s1 {
+      top: 60px;
+      left: 12%;
+    }
+
+    .s2 {
+      top: 130px;
+      right: 13%;
+      font-size: 25px;
+    }
+
+    .s3 {
+      bottom: 50px;
+      left: 22%;
+      font-size: 12px;
+    }
+
+    @media(max-width:650px) {
+      .nav {
+        padding: 17px 0;
+      }
+
+      .nav a {
+        margin-left: 10px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 60px 0 45px;
+      }
+
+      .timer {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 390px;
+      }
+
+      .timebox {
+        padding: 16px 8px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .photo img {
+        height: 280px;
+      }
+
+      .photo:nth-child(2) img,
+      .photo:nth-child(3) img {
+        height: auto;
+        max-height: 520px;
+      }
+
+      .section {
+        padding: 42px 0;
+      }
+
+      .letter {
+        padding: 28px 20px;
+      }
+
+      .letter p {
+        font-size: 16px;
+      }
+
+      .nav .links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="wrap nav">
+    <div class="brand">K <span class="amp">&</span> G</div>
+    <nav class="links">
+      <a href="#historia">Nossa história</a>
+      <a href="#fotos">Memórias</a>
+      <a href="#cartinha">Cartinha</a>
+    </nav>
+    <div>feito com ♥</div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="sparkle s1">✦</span>
+      <span class="sparkle s2">✧</span>
+      <span class="sparkle s3">✦</span>
+
+      <div class="eyebrow">um cantinho só nosso</div>
+      <h1>Kawan <span class="amp">&</span><br>Geovanna</h1>
+      <p class="subtitle">Duas histórias, um encontro, infinitos capítulos.</p>
+      <div class="heart">♥</div>
+
+      <div class="since">juntos desde 14 de dezembro de 2026</div>
+
+      <div class="timer" aria-label="Tempo de relacionamento">
+        <div class="timebox"><strong id="days">—</strong><span>dias</span></div>
+        <div class="timebox"><strong id="hours">—</strong><span>horas</span></div>
+        <div class="timebox"><strong id="minutes">—</strong><span>minutos</span></div>
+        <div class="timebox"><strong id="seconds">—</strong><span>segundos</span></div>
+      </div>
+
+      <div class="date-note">e contando… porque minha parte favorita é o que ainda vem pela frente.</div>
+    </section>
+
+    <section class="section wrap" id="cartinha">
+      <div class="section-head">
+        <div class="kicker">com carinho, para você</div>
+        <h2>Uma cartinha</h2>
+        <p class="lead">Algumas coisas merecem ser ditas mais de uma vez.</p>
+      </div>
+
+      <article class="card letter">
+        <div class="seal">♡</div>
+        <p>Geovanna, desde que nossos caminhos se encontraram, a vida ganhou novas lembranças, novos motivos para sorrir e uma pessoa especial para dividir os dias.</p>
+        <p>Este pequeno espaço é um jeito de guardar um pedacinho da nossa história. Que a gente continue construindo momentos, aprendendo um com o outro e escolhendo estar junto, um dia de cada vez.</p>
+        <p>Que nunca faltem carinho, parceria, risadas e vontade de escrever os próximos capítulos.</p>
+        <div class="signature">Com amor, Kawan. ♥</div>
+      </article>
+    </section>
+
+    <section class="section wrap" id="fotos">
+      <div class="section-head">
+        <div class="kicker">pequenos infinitos</div>
+        <h2>Nossas memórias</h2>
+        <p class="lead">Espaços reservados para fotos que contam a nossa história.</p>
+      </div>
+
+      <div class="gallery">
+        <div class="photo">
+          <img src="assets/foto1.jpg" alt="Nossa primeira lembrança">
+          <div class="caption">Um momento para guardar</div>
+        </div>
+
+        <div class="photo">
+          <img src="assets/foto2.jpg" alt="Um dia especial juntos">
+          <div class="caption">Daqueles dias felizes</div>
+        </div>
+
+        <div class="photo">
+          <img src="assets/foto3.jpg" alt="Uma lembrança favorita">
+          <div class="caption">Mais uma lembrança favorita</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="historia">
+      <div class="section-head">
+        <div class="kicker">capítulos de nós</div>
+        <h2>Nossa linha do tempo</h2>
+        <p class="lead">Uma história que continua sendo escrita.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="event">
+          <span class="dot"></span>
+          <time>05 de Outubro de 2026</time>
+          <h3>O começo de tudo</h3>
+          <p>O dia que tudo começou, e você entrou na minha vida. ♥</p>
+        </div>
+
+        <div class="event">
+          <span class="dot"></span>
+          <time>14 de Dezembro de 2026</time>
+          <h3>O Pedido</h3>
+          <p>O tão aclamado dia cujo ficou marcado na história nossa união. 💍</p>
+        </div>
+
+        <div class="event">
+          <span class="dot"></span>
+          <time>O que vem pela frente</time>
+          <h3>Nosso próximo capítulo</h3>
+          <p>A melhor parte da história ainda está por vir, vamos descobrir juntos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-head">
+        <div class="kicker">uma surpresa</div>
+        <h2>Abra quando quiser sorrir</h2>
+      </div>
+
+      <div class="card surprise">
+        <p class="lead">Tem uma mensagem guardada especialmente para você.</p>
+        <button id="surpriseBtn" type="button">Abrir minha surpresa ♥</button>
+        <p id="secret">E eu vou estar, te esperando, nem que já esteja velhinha gagá. ❤️</p>
+      </div>
+    </section>
+
+  
+<section class="section wrap">
+  <div class="music">
+    <span>♫ Nossa trilha sonora</span>
+    <button id="musicBtn" type="button">♪ Tocar nossa música</button>
+    <span id="musicHint">Uma música para acompanhar nossa história. ♥</span>
+  </div>
+
+  <audio id="music" loop preload="none">
+    <source src="assets/musica.mp3" type="audio/mpeg">
+  </audio>
+</section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="big">Kawan <span class="amp">&</span> Geovanna</div>
+    feito com carinho, para celebrar a nossa história. ♥
+  </footer>
+
+  <script>
+    // Data oficial: 14/12/2026. O horário é considerado meia-noite no fuso local.
+    const start = new Date(2026, 11, 14, 0, 0, 0);
+
+    const pad = n => String(n).padStart(2, "0");
+
+    function updateTimer() {
+      let diff = Math.max(0, Date.now() - start.getTime());
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("days").textContent = days.toLocaleString("pt-BR");
+      document.getElementById("hours").textContent = pad(hours);
+      document.getElementById("minutes").textContent = pad(minutes);
+      document.getElementById("seconds").textContent = pad(seconds);
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    document.getElementById("surpriseBtn").addEventListener("click", () => {
+      const secret = document.getElementById("secret");
+      secret.style.display = secret.style.display === "block" ? "none" : "block";
+    });
+
+ const audio = document.getElementById("music");
+ audio.volume = 0.03;
+const musicBtn = document.getElementById("musicBtn");
+const musicHint = document.getElementById("musicHint");
+
+musicBtn.addEventListener("click", async () => {
+  try {
+    if (audio.paused) {
+      await audio.play();
+      musicBtn.textContent = "Ⅱ Pausar música";
+      musicHint.textContent = "Tocando nossa trilha sonora. ♥";
+    } else {
+      audio.pause();
+      musicBtn.textContent = "♪ Tocar nossa música";
+      musicHint.textContent = "Música pausada. ♥";
+    }
+  } catch (error) {
+    console.error("Erro ao reproduzir música:", error);
+    musicHint.textContent =
+      "Não consegui encontrar ou reproduzir a música. Confira o arquivo MP3.";
+  }
+});
+
+audio.addEventListener("ended", () => {
+  musicBtn.textContent = "♪ Tocar nossa música";
+});
+  </script>
+</body>
+</html>
